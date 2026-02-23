@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Gustos, Posesivos, Aspecto Físico, Carácter Testi | VaBien Akademi</title>
+    <meta property="og:title" content="Gustos, Posesivos, Aspecto Físico, Carácter | VaBien Akademi">
+    <meta property="og:description" content="İspanyolca A1 Seviye - Gustar, İyelik Sıfatları, Fiziksel Görünüm, Karakter Testi - 60 Soru">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="VaBien Akademi">
+    <meta name="description" content="VaBien Akademi - İspanyolca A1 Seviye 60 Soruluk İnteraktif Test">
+    <meta name="author" content="VaBien Akademi">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Nunito:wght@400;600;700;800&display=swap');
+        *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+        body{font-family:'Nunito',sans-serif;background:#0a0b1a;color:#e0e0e0;min-height:100vh;overflow-x:hidden}
+        .header{background:linear-gradient(135deg,#0d1b3e 0%,#1a0a2e 50%,#2d0a1e 100%);padding:20px 15px 15px;text-align:center;border-bottom:3px solid rgba(255,193,7,0.4);position:relative;overflow:hidden}
+        .header::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 50%,rgba(255,193,7,0.05) 0%,transparent 50%),radial-gradient(circle at 70% 50%,rgba(0,200,83,0.05) 0%,transparent 50%);animation:hGlow 8s ease-in-out infinite}
+        @keyframes hGlow{0%,100%{opacity:.5}50%{opacity:1}}
+        .header-content{position:relative;z-index:1}
+        .brand-name{font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;letter-spacing:4px;color:#ffc107;text-transform:uppercase;margin-bottom:8px}
+        .test-title{font-family:'Poppins',sans-serif;font-size:19px;font-weight:800;background:linear-gradient(135deg,#fff 0%,#ffc107 50%,#ff6b35 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1.3}
+        .test-subtitle{font-size:11px;color:rgba(255,255,255,0.5);margin-top:6px;letter-spacing:1px}
+        .timer-bar{background:linear-gradient(90deg,#111328,#1a1a3e);padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,193,7,0.15);backdrop-filter:blur(10px)}
+        .timer{font-family:'Poppins',sans-serif;font-size:18px;font-weight:700;color:#4fc3f7;display:flex;align-items:center;gap:6px}
+        .timer.warning{color:#ff9800}.timer.danger{color:#f44336;animation:pulse 1s infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+        .progress-text{font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;color:#ffc107}
+        .progress-container{width:100%;height:4px;background:rgba(255,255,255,0.05)}
+        .progress-fill{height:100%;background:linear-gradient(90deg,#ffc107,#ff6b35);transition:width .4s ease;border-radius:0 2px 2px 0}
+        .questions-container{max-width:700px;margin:0 auto;padding:15px}
+        .section-divider{text-align:center;padding:20px 0 10px;margin:10px 0}
+        .section-divider-title{font-family:'Poppins',sans-serif;font-size:16px;font-weight:800;color:#ffc107;letter-spacing:2px;text-transform:uppercase}
+        .section-divider-line{width:60px;height:3px;background:linear-gradient(90deg,#ffc107,#ff6b35);margin:8px auto 0;border-radius:2px}
+        .reading-box{background:linear-gradient(145deg,#1a1c35 0%,#1e2040 100%);border:1px solid rgba(255,193,7,0.15);border-radius:16px;padding:20px 18px;margin-bottom:16px}
+        .reading-box h3{font-family:'Poppins',sans-serif;font-size:14px;color:#ffc107;margin-bottom:12px;letter-spacing:1px}
+        .profile-card{background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;margin-bottom:10px;border-left:3px solid}
+        .profile-card.p1{border-color:#ff6b35}
+        .profile-card.p2{border-color:#4fc3f7}
+        .profile-card.p3{border-color:#69f0ae}
+        .profile-name{font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px}
+        .profile-meta{font-size:11px;color:rgba(255,255,255,0.5);margin-bottom:6px}
+        .profile-text{font-size:13px;line-height:1.6;color:#ccc;font-style:italic}
+        .question-card{background:linear-gradient(145deg,#141628 0%,#1a1c35 100%);border:1px solid rgba(255,255,255,0.06);border-radius:16px;padding:20px 18px;margin-bottom:16px;position:relative;overflow:hidden;transition:all .3s ease}
+        .question-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#ffc107,#ff6b35);opacity:.6}
+        .question-number{font-family:'Poppins',sans-serif;font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:8px}
+        .question-text{font-size:16px;font-weight:700;color:#f5f5f5;line-height:1.5;margin-bottom:16px}
+        .question-text em{color:#ffc107;font-style:normal;font-weight:800}
+        .options-group{display:flex;flex-direction:column;gap:8px}
+        .option-btn{display:flex;align-items:center;width:100%;padding:14px 16px;background:rgba(255,255,255,0.04);border:1.5px solid rgba(255,255,255,0.08);border-radius:12px;cursor:pointer;transition:all .2s ease;-webkit-user-select:none;user-select:none}
+        .option-btn:active{transform:scale(.98)}
+        .option-btn:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,193,7,0.3)}
+        .option-btn.disabled{pointer-events:none}
+        .option-letter{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;color:rgba(255,255,255,0.6);margin-right:12px;flex-shrink:0;transition:all .3s ease}
+        .option-text{font-size:15px;font-weight:600;color:#ccc;transition:color .3s ease}
+        .option-btn.correct{background:rgba(0,200,83,0.12);border-color:#00c853}
+        .option-btn.correct .option-letter{background:#00c853;color:#fff}
+        .option-btn.correct .option-text{color:#69f0ae}
+        .option-btn.wrong{background:rgba(244,67,54,0.12);border-color:#f44336}
+        .option-btn.wrong .option-letter{background:#f44336;color:#fff}
+        .option-btn.wrong .option-text{color:#ef9a9a}
+        .option-btn.show-correct{background:rgba(0,200,83,0.08);border-color:rgba(0,200,83,0.5);border-style:dashed}
+        .option-btn.show-correct .option-letter{background:rgba(0,200,83,0.3);color:#69f0ae}
+        .option-btn.show-correct .option-text{color:#69f0ae}
+        .explanation{margin-top:12px;padding:12px 14px;border-radius:10px;font-size:13.5px;line-height:1.6;display:none;animation:fadeSlide .3s ease}
+        @keyframes fadeSlide{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+        .explanation.correct-exp{background:rgba(0,200,83,0.08);border-left:3px solid #00c853;color:#a5d6a7;display:block}
+        .explanation.wrong-exp{background:rgba(244,67,54,0.08);border-left:3px solid #f44336;color:#ef9a9a;display:block}
+        .explanation strong{color:#ffc107}
+        .results-container{display:none;max-width:700px;margin:30px auto;padding:0 15px 40px;text-align:center}
+        .results-card{background:linear-gradient(145deg,#141628 0%,#1a1c35 100%);border:1px solid rgba(255,193,7,0.2);border-radius:20px;padding:30px 20px;position:relative;overflow:hidden}
+        .results-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#ffc107,#ff6b35,#f44336)}
+        .results-title{font-family:'Poppins',sans-serif;font-size:24px;font-weight:800;color:#ffc107;margin-bottom:25px}
+        .score-circle{width:160px;height:160px;border-radius:50%;margin:0 auto 25px;position:relative;display:flex;align-items:center;justify-content:center}
+        .score-circle svg{position:absolute;top:0;left:0;transform:rotate(-90deg)}
+        .score-circle circle{fill:none;stroke-width:8}
+        .score-bg{stroke:rgba(255,255,255,0.06)}.score-fg{stroke-linecap:round;transition:stroke-dashoffset 1.5s ease}
+        .score-value{font-family:'Poppins',sans-serif;font-size:40px;font-weight:900;position:relative;z-index:1}
+        .score-value span{font-size:18px;font-weight:600}
+        .stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px}
+        .stat-item{background:rgba(255,255,255,0.04);border-radius:12px;padding:15px 10px}
+        .stat-number{font-family:'Poppins',sans-serif;font-size:26px;font-weight:800}
+        .stat-label{font-size:12px;color:rgba(255,255,255,0.4);margin-top:4px}
+        .stat-correct .stat-number{color:#00c853}.stat-wrong .stat-number{color:#f44336}.stat-empty .stat-number{color:#ff9800}
+        .category-breakdown{margin-top:25px;text-align:left}
+        .category-breakdown h3{font-family:'Poppins',sans-serif;font-size:16px;color:#ffc107;margin-bottom:12px;text-align:center}
+        .cat-row{display:flex;align-items:center;padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:8px;margin-bottom:6px}
+        .cat-row-name{font-weight:700;font-size:12px;width:100px;flex-shrink:0}
+        .cat-row-bar{flex:1;height:8px;background:rgba(255,255,255,0.06);border-radius:4px;margin:0 10px;overflow:hidden}
+        .cat-row-bar-fill{height:100%;border-radius:4px;transition:width 1s ease}
+        .cat-row-score{font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;width:50px;text-align:right;flex-shrink:0}
+        .restart-btn{margin-top:25px;padding:14px 40px;background:linear-gradient(135deg,#ffc107,#ff9800);color:#1a1a1a;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s ease}
+        .restart-btn:active{transform:scale(.96)}
+        .finish-btn-container{text-align:center;padding:20px 15px 40px}
+        .finish-btn{padding:14px 50px;background:linear-gradient(135deg,#f44336,#e91e63);color:#fff;border:none;border-radius:12px;font-family:'Poppins',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .3s ease}
+        .finish-btn:active{transform:scale(.96)}
+        @media(max-width:400px){.test-title{font-size:16px}.question-text{font-size:15px}.option-text{font-size:14px}.stat-number{font-size:22px}.cat-row-name{width:80px;font-size:11px}}
+    </style>
+</head>
+<body>
+    <body> <center>
+        <img src="Logo/vabien_logo 02.36.43.jpg" alt="" width="300" height="170"/>
+    </body>
+<div class="header"><div class="header-content">
+    <div class="brand-name">VaBien Akademi</div>
+    <div class="test-title">Gustos · Posesivos · Aspecto Físico · Carácter</div>
+    <div class="test-subtitle">Gustar · İyelik Sıfatları · Vurgu İşaretleri · Aile · Müzik · Okuduğunu Anlama</div>
+</div></div>
+<div class="timer-bar" id="timerBar">
+    <div class="timer" id="timer">⏱ 60:00</div>
+    <div class="progress-text" id="progressText">0 / 60</div>
+</div>
+<div class="progress-container"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+<div class="questions-container" id="questionsContainer"></div>
+<div class="finish-btn-container" id="finishBtnContainer"><button class="finish-btn" onclick="finishTest()">Testi Bitir</button></div>
+<div class="results-container" id="resultsContainer"></div>
+
+<script>
+const TOTAL = 60;
+const questions = [
+    {id:1,cat:"Carácter",question:"\"Para él es fácil conocer gente nueva.\" — Bu kişi nasıl biridir?",
+     options:["sociable","hablador/a","aburrido/a","tímido/a"],correct:0,
+     explanation:"<strong>Sociable</strong> = sosyal, girişken. Yeni insanlarla kolayca tanışabilen kişi 'sociable'dir."},
+
+    {id:2,cat:"Posesivos",question:"\"Mira, te presento a ___ hermana pequeña, Pilar.\" — Boşluğa ne gelir?",
+     options:["mi","tu","su","mis"],correct:0,
+     explanation:"<strong>'Mi'</strong> = benim. Kendi kız kardeşini tanıtıyor → 'mi hermana'. Tekil isim olduğu için 'mi' kullanılır, 'mis' değil."},
+
+    {id:3,cat:"Gustar",question:"\"A mí ___ gusta mucho el cine.\" — Boşluğa ne gelir?",
+     options:["te","me","le","nos"],correct:1,
+     explanation:"<strong>'Me'</strong> → 'A mí' = bana → dolaylı tümleç zamiri 'me' gelir. 'A mí me gusta' = Ben severim."},
+
+    {id:4,cat:"Música",question:"\"Cantante\" ne demektir?",
+     options:["Besteci","Müzisyen","Dansçı","Şarkıcı"],correct:3,
+     explanation:"<strong>Cantante</strong> = şarkıcı. 'Cantar' (şarkı söylemek) fiilinden gelir. Compositor = besteci, músico = müzisyen, bailarín = dansçı."},
+
+    {id:5,cat:"Aspecto Físico",question:"\"Tiene el pelo rubio.\" ne demektir?",
+     options:["Sarı saçlıdır","Kıvırcık saçlıdır","Siyah saçlıdır","Kısa saçlıdır"],correct:0,
+     explanation:"<strong>'Rubio'</strong> = sarışın. 'Tiene el pelo rubio' = Sarı saçları var. Not: 'Tiene su pelo rubio' denmez, 'Tiene el pelo rubio' denir."},
+
+    {id:6,cat:"Gustos",question:"Birisi \"Me encanta el golf\" diyor. Sen de golf seviyorsan ne dersin?",
+     options:["A mí tampoco","A mí no","A mí también","A mí sí"],correct:2,
+     explanation:"<strong>'A mí también'</strong> → Olumlu cümleye olumlu katılım = 'Ben de (severim)'. 'También' = da/de."},
+
+    {id:7,cat:"Acentos",question:"\"A <em>mí</em> me gusta.\" cümlesinde 'mí' neden aksanlı yazılır?",
+     options:["İyelik sıfatı olduğu için","Kişi zamiri (pronombre personal) olduğu için","Fiil olduğu için","Sıfat olduğu için"],correct:1,
+     explanation:"<strong>'Mí'</strong> (aksanlı) = kişi zamiri (bana). 'Mi' (aksansız) = iyelik sıfatı (benim). 'A mí me gusta' → 'mí' burada kişi zamiridir."},
+
+    {id:8,cat:"Familia",question:"\"Paco y Lucía son los padres de Marta y de Abel.\" — 'Padres' ne demektir?",
+     options:["Kardeşler","Anne ve baba","Çocuklar","Büyükanne ve büyükbaba"],correct:1,
+     explanation:"<strong>'Padres'</strong> = anne ve baba (ebeveynler). Madre + padre = padres."},
+
+    {id:9,cat:"Gustar",question:"\"A nosotros ___ encanta viajar.\" — Boşluğa ne gelir?",
+     options:["os","nos","les","me"],correct:1,
+     explanation:"<strong>'Nos'</strong> → 'A nosotros' = bize → dolaylı tümleç zamiri 'nos' gelir. 'A nosotros nos encanta' = Biz bayılırız."},
+
+    {id:10,cat:"Carácter",question:"\"No hace cosas muy interesantes.\" — Bu kişi nasıl tanımlanır?",
+     options:["divertido/a","sociable","hablador/a","aburrido/a"],correct:3,
+     explanation:"<strong>Aburrido/a</strong> = sıkıcı. Çok ilginç şeyler yapmayan kişi 'aburrido/a' olarak tanımlanır."},
+
+    {id:11,cat:"Posesivos",question:"\"¿Cuáles son ___ cantantes favoritos?\" — Boşluğa ne gelir?",
+     options:["mi","su","mis","tus"],correct:3,
+     explanation:"<strong>'Tus'</strong> = senin (çoğul). 'Cantantes' çoğul olduğu için 'tu' değil 'tus' kullanılır. '¿Cuáles son tus cantantes favoritos?' = Favori şarkıcıların kimler?"},
+
+    {id:12,cat:"Aspecto Físico",question:"\"Es un poco gordo/a.\" — 'Un poco' ne zaman kullanılır?",
+     options:["Her zaman","Olumlu sıfatlarla","Olumsuz/negatif sıfatlarla","Sadece fiillerle"],correct:2,
+     explanation:"<strong>'Un poco'</strong> sadece olumsuz/negatif algılanan sıfatlarla kullanılır (gordo, feo, bajo...). 'Es un poco gordo' = Biraz kilolu. Olumlu sıfatlarla 'un poco' kullanılmaz."},
+
+    {id:13,cat:"Gustos",question:"Birisi \"No me gusta nada la televisión\" diyor. Sen de sevmiyorsan ne dersin?",
+     options:["A mí también","A mí tampoco","A mí sí","A mí no"],correct:1,
+     explanation:"<strong>'A mí tampoco'</strong> → Olumsuz cümleye olumsuz katılım = 'Ben de (sevmem)'. 'Tampoco' = da/de (olumsuz)."},
+
+    {id:14,cat:"Música",question:"\"Compositor/a\" ne demektir?",
+     options:["Besteci","Dansçı","Şarkıcı","Müzisyen"],correct:0,
+     explanation:"<strong>Compositor/a</strong> = besteci. Müzik eserleri oluşturan kişi. Cantante = şarkıcı, bailarín = dansçı."},
+
+    {id:15,cat:"Gustar",question:"\"A ellos ___ gustan las películas de acción.\" — Boşluğa ne gelir?",
+     options:["nos","me","os","les"],correct:3,
+     explanation:"<strong>'Les'</strong> → 'A ellos' = onlara → dolaylı tümleç zamiri 'les' gelir. 'Gustan' çoğul çünkü 'las películas' çoğul."},
+
+    {id:16,cat:"Familia",question:"\"Marta y Abel son hermanos.\" ne demektir?",
+     options:["Marta ve Abel ebeveynlerdir","Marta ve Abel çocuklardır","Marta ve Abel arkadaştır","Marta ve Abel kardeştir"],correct:3,
+     explanation:"<strong>Hermanos</strong> = kardeşler. Hermano + hermana = hermanos."},
+
+    {id:17,cat:"Aspecto Físico",question:"\"Tiene los ojos marrones.\" ne demektir?",
+     options:["Yeşil gözlüdür","Kahverengi gözlüdür","Mavi gözlüdür","Siyah gözlüdür"],correct:1,
+     explanation:"<strong>Marrones</strong> = kahverengi. 'Tiene los ojos marrones' = Kahverengi gözleri var. Verdes = yeşil, azules = mavi, negros = siyah."},
+
+    {id:18,cat:"Acentos",question:"\"¿<em>Tú</em> te llamas Marcelo?\" — 'Tú' neden aksanlı?",
+     options:["İyelik sıfatı olduğu için","Bağlaç olduğu için","Kişi zamiri (sen) olduğu için","Soru edatı olduğu için"],correct:2,
+     explanation:"<strong>'Tú'</strong> (aksanlı) = kişi zamiri (sen). 'Tu' (aksansız) = iyelik sıfatı (senin). '¿Tú te llamas Marcelo?' → Sen Marcelo musun?"},
+
+    {id:19,cat:"Gustos",question:"Birisi \"Me gusta mucho bailar\" diyor. Sen sevmiyorsan ne dersin?",
+     options:["A mí también","A mí tampoco","A mí sí","A mí no"],correct:3,
+     explanation:"<strong>'A mí no'</strong> → Olumlu cümleye olumsuz karşı çıkış = 'Ben sevmem'. Olumlu söyleme karşı olumsuz tepki."},
+
+    {id:20,cat:"Carácter",question:"\"Hace reír a la gente.\" — Bu kişi nasıl biridir?",
+     options:["Divertido/a","Tímido/a","Serio/a","Aburrido/a"],correct:0,
+     explanation:"<strong>Divertido/a</strong> = eğlenceli. İnsanları güldüren kişi 'divertido/a'dır. 'Hacer reír' = güldürmek."},
+
+    {id:21,cat:"Música",question:"\"Tocar un instrumento\" ne demektir?",
+     options:["Bir enstrüman çalmak","Bir şarkı söylemek","Dans etmek","Müzik dinlemek"],correct:0,
+     explanation:"<strong>Tocar un instrumento</strong> = bir enstrüman çalmak. 'Tocar' = çalmak/dokunmak. 'Tocar la guitarra' = gitar çalmak."},
+
+    {id:22,cat:"Gustar",question:"\"¿A ti ___ gusta el jazz?\" — Boşluğa ne gelir?",
+     options:["te","me","le","nos"],correct:0,
+     explanation:"<strong>'Te'</strong> → 'A ti' = sana → dolaylı tümleç zamiri 'te' gelir. '¿A ti te gusta el jazz?' = Sen cazı sever misin?"},
+
+    {id:23,cat:"Familia",question:"\"Los abuelos\" ne demektir?",
+     options:["Ebeveynler","Büyükanne ve büyükbaba","Kardeşler","Çocuklar"],correct:1,
+     explanation:"<strong>Abuelos</strong> = büyükanne ve büyükbaba. Abuelo + abuela = abuelos."},
+
+    {id:24,cat:"Posesivos",question:"\"¿Cómo se llama ___ hermano?\" — Boşluğa ne gelir?",
+     options:["tus","tu","mis","mi"],correct:1,
+     explanation:"<strong>'Tu'</strong> = senin (tekil). 'Hermano' tekil olduğu için 'tu' kullanılır. 'Tu hermano' = senin kardeşin."},
+
+    {id:25,cat:"Aspecto Físico",question:"\"Es muy alto/a y delgado/a.\" ne demektir?",
+     options:["Çok kısa ve şişman","Çok güzel ve zayıf","Çok uzun boylu ve kilolu","Çok uzun boylu ve zayıf"],correct:3,
+     explanation:"<strong>Alto/a</strong> = uzun boylu, <strong>delgado/a</strong> = zayıf/ince. 'Es muy alto y delgado' = Çok uzun boylu ve zayıf."},
+
+    {id:26,cat:"Gustos",question:"Birisi \"No me interesa la política\" diyor. Ama sen ilgileniyorsan ne dersin?",
+     options:["A mí sí","A mí tampoco","A mí también","A mí no"],correct:0,
+     explanation:"<strong>'A mí sí'</strong> → Olumsuz cümleye olumlu karşı çıkış = 'Benim ilgimi çekiyor'. Olumsuz söyleme karşı olumlu tepki."},
+
+    {id:27,cat:"Carácter",question:"\"Para él/ella es difícil relacionarse con las demás personas.\" — Bu kişi nasıl biridir?",
+     options:["sociable","alegre","hablador/a","tímido/a"],correct:3,
+     explanation:"<strong>Tímido/a</strong> = utangaç/çekingen. Diğer insanlarla ilişki kurmakta zorlanan kişi 'tímido/a'dır."},
+
+    {id:28,cat:"Acentos",question:"\"¿Quieres <em>té</em> o café?\" — 'Té' neyi ifade eder?",
+     options:["Çay (içecek)","Sana (zamir)","Sen (zamir)","Senin (iyelik)"],correct:0,
+     explanation:"<strong>'Té'</strong> (aksanlı) = çay (isim/içecek). 'Te' (aksansız) = sana (dolaylı tümleç zamiri). '¿Quieres té?' = Çay ister misin?"},
+
+    {id:29,cat:"Música",question:"Aşağıdakilerden hangisi müzik türü DEĞİLDİR?",
+     options:["pop","bailarín","jazz","flamenco"],correct:1,
+     explanation:"<strong>Bailarín</strong> = dansçı → müzik türü değil, meslek. Pop, jazz, flamenco, rock, salsa, música electrónica, música clásica müzik türleridir."},
+
+    {id:30,cat:"Aspecto Físico",question:"Hangisi 'tener' fiili ile kullanılır?",
+     options:["guapo/a","alto/a","bigote","delgado/a"],correct:2,
+     explanation:"<strong>Bigote</strong> (bıyık) → 'Tiene bigote' = Bıyığı var. Fiziksel özellik olarak sahip olunan şeyler (pelo, ojos, barba, bigote) 'tener' ile kullanılır. Guapo, alto, delgado → 'ser' ile."},
+
+    {id:31,cat:"Gustar",question:"\"'No me gustan mucho las fiestas.' — Neden 'gustan' kullanılır?",
+     options:["Fiil olduğu için","Tekil isim olduğu için","Olumsuz cümle olduğu için","Çoğul isim (las fiestas) olduğu için"],correct:3,
+     explanation:"<strong>'Gustan'</strong> çoğul çünkü özne 'las fiestas' (partiler) çoğuldur. Tekil isim → gusta, çoğul isim → gustan."},
+
+    {id:32,cat:"Posesivos",question:"\"Sara vive con ___ padres.\" — Boşluğa ne gelir?",
+     options:["mi","su","sus","tu"],correct:2,
+     explanation:"<strong>'Sus'</strong> = onun (çoğul). 'Padres' çoğul olduğu için 'su' değil 'sus' kullanılır. 'Sara vive con sus padres' = Sara ailesiyle yaşıyor."},
+
+    {id:33,cat:"Carácter",question:"\"Habla mucho.\" — Bu kişi nasıl biridir?",
+     options:["tímido/a","aburrido/a","hablador/a","serio/a"],correct:2,
+     explanation:"<strong>Hablador/a</strong> = konuşkan. Çok konuşan kişi 'hablador/a'dır. 'Hablar' = konuşmak."},
+
+    {id:34,cat:"Acentos",question:"\"Estudio español <em>porque</em> quiero hablar con mi cuñado.\" — 'Porque' ne demek?",
+     options:["Neden","Nasıl","Ne","Çünkü"],correct:3,
+     explanation:"<strong>'Porque'</strong> (bitişik, aksansız) = çünkü (cevaplarda kullanılır). '¿Por qué?' (ayrı, aksanlı) = neden? (sorularda kullanılır)."},
+
+    {id:35,cat:"Gustar",question:"\"'Me gusta mucho el cine.' — Neden 'gusta' kullanılır, 'gustan' değil?\"",
+     options:["Tekil isim (el cine) olduğu için","Çoğul isim olduğu için","Olumsuz cümle olduğu için","'Mucho' olduğu için"],correct:0,
+     explanation:"<strong>'Gusta'</strong> tekil çünkü özne 'el cine' (sinema) tekildir. Tekil isim → gusta, çoğul isim → gustan. Not: 'Me gusta cine' yanlış, 'Me gusta <strong>el</strong> cine' doğru."},
+
+    {id:36,cat:"Carácter",question:"\"Hace muchas cosas.\" — Bu kişi nasıl biridir?",
+     options:["Activo/a","Aburrido/a","Tímido/a","Cerrado/a"],correct:0,
+     explanation:"<strong>Activo/a</strong> = aktif. Çok şey yapan kişi 'activo/a'dır. 'Hacer muchas cosas' = çok şey yapmak."},
+
+    {id:37,cat:"Posesivos",question:"\"Mi amigo Luis, mi amiga Carla\" — İyelik sıfatı neden değişmiyor?",
+     options:["Çoğul olduğu için","Sıfat olduğu için","'Mi' cinsiyete göre değişmediği için","İsim olduğu için"],correct:2,
+     explanation:"<strong>'Mi/mis, tu/tus, su/sus'</strong> cinsiyete göre değişmez. 'Mi amigo' (erkek), 'mi amiga' (kadın) — ikisinde de 'mi'. Sadece tekil/çoğul ayrımı var (mi/mis)."},
+
+    {id:38,cat:"Aspecto Físico",question:"Hangisi 'ser' fiili ile kullanılır?",
+     options:["el pelo largo","los ojos marrones","guapo/a","barba"],correct:2,
+     explanation:"<strong>Guapo/a</strong> → 'Es guapo/a' = Yakışıklı/güzel. Genel nitelikler (guapo, alto, delgado, gordo, moreno) 'ser' ile kullanılır. Pelo, ojos, barba → 'tener' ile."},
+
+    {id:39,cat:"Gustos",question:"\"Me encanta\" ne demektir?",
+     options:["Hiç sevmiyorum","Biraz seviyorum","Bayılıyorum / Çok seviyorum","Sevmiyorum"],correct:2,
+     explanation:"<strong>'Me encanta'</strong> = Bayılıyorum / Çok seviyorum. 'Encantar' güçlü beğeni ifade eder. Not: 'Encanta/n' ile 'mucho' kullanılmaz."},
+
+    {id:40,cat:"Acentos",question:"\"¿<em>Por qué</em> estudias español?\" — 'Por qué' ne demek?",
+     options:["Çünkü","Neden / Niçin","Nasıl","Ne zaman"],correct:1,
+     explanation:"<strong>'¿Por qué?'</strong> (ayrı yazılır, aksanlı) = Neden? Niçin? Soru cümlelerinde kullanılır. 'Porque' (bitişik) = çünkü → cevaplarda kullanılır."},
+
+    {id:41,cat:"Familia",question:"Boşanmış eşler için hangi kelimeler kullanılır?",
+     options:["novio / novia","exmarido / exmujer","pareja / compañero","hermano / hermana"],correct:1,
+     explanation:"<strong>Exmarido / exmujer</strong> = eski koca / eski eş. 'Ex-' ön eki 'eski' anlamında kullanılır."},
+
+    {id:42,cat:"Gustar",question:"\"A mi novio ___ encanta la música clásica.\" — Boşluğa ne gelir?",
+     options:["me","te","nos","le"],correct:3,
+     explanation:"<strong>'Le'</strong> → 'A mi novio' = erkek arkadaşıma (3. tekil kişi) → dolaylı tümleç zamiri 'le' gelir."},
+
+    {id:43,cat:"Aspecto Físico",question:"\"Tiene barba.\" ne demektir?",
+     options:["Bıyığı var","Saçları uzun","Gözleri mavi","Sakalı var"],correct:3,
+     explanation:"<strong>Barba</strong> = sakal. 'Tiene barba' = Sakalı var. Bigote = bıyık."},
+
+    {id:44,cat:"Gustos",question:"\"No me gusta nada\" ne demektir?",
+     options:["Biraz severim","Hiç sevmiyorum","Çok severim","Bayılırım"],correct:1,
+     explanation:"<strong>'No me gusta nada'</strong> = Hiç sevmiyorum. 'Nada' = hiç. En güçlü olumsuz beğeni ifadesidir."},
+
+    {id:45,cat:"Posesivos",question:"\"Víctor'un ailesiyle vakit geçireceğiz: ___ padres, ___ hermana, ___ sobrinos...\" — Boşluklara ne gelir?",
+     options:["mi, mi, mis","tu, tu, tus","su, su, sus","sus, sus, su"],correct:2,
+     explanation:"<strong>'Su/sus'</strong> = onun. Víctor'un ailesi → 3. kişi. 'Padres' çoğul → 'sus', 'hermana' tekil → 'su', 'sobrinos' çoğul → 'sus'."},
+
+    {id:46,cat:"Acentos",question:"\"<em>Él</em> es de Bélgica.\" — 'Él' neden aksanlı?",
+     options:["Artikel olduğu için","Bağlaç olduğu için","Kişi zamiri (o) olduğu için","İyelik sıfatı olduğu için"],correct:2,
+     explanation:"<strong>'Él'</strong> (aksanlı) = kişi zamiri (o). 'El' (aksansız) = belirli artikel (the). 'Él es de Bélgica' = O Belçika'dandır."},
+
+    {id:47,cat:"Familia",question:"\"Novio/a, compañero/a, pareja\" ne ifade eder?",
+     options:["Aile büyükleri","Sevgili / partner / eş","Çocuklar","Arkadaşlar"],correct:1,
+     explanation:"<strong>Novio/a</strong> = erkek/kız arkadaş, <strong>compañero/a</strong> = hayat arkadaşı, <strong>pareja</strong> = partner/eş. Duygusal ilişki için kullanılırlar."},
+
+    {id:48,cat:"Aspecto Físico",question:"Saç renkleri için hangisi YANLIŞTIR?",
+     options:["rubio = sarışın","castaño = kumral","negro = siyah","verde = kahverengi"],correct:3,
+     explanation:"<strong>'Verde'</strong> = yeşil → saç rengi değil, göz rengidir. Kahverengi saç = castaño. Saç renkleri: rubio, castaño, negro, gris, blanco, moreno."},
+
+    {id:49,cat:"Gustar",question:"\"A vosotras ___ gusta ir a conciertos?\" — Boşluğa ne gelir?",
+     options:["les","nos","os","me"],correct:2,
+     explanation:"<strong>'Os'</strong> → 'A vosotras' = size (2. çoğul kişi, İspanya'da) → dolaylı tümleç zamiri 'os' gelir."},
+
+    {id:50,cat:"Gustos",question:"Hangisi doğrudur?",
+     options:["Me gusta cine","Me gustan el cine","Me gusta al cine","Me gusta el cine"],correct:3,
+     explanation:"<strong>'Me gusta el cine'</strong> doğrudur. 'Gustar' fiiliyle artikel (el, la, los, las) kullanmak zorunludur. 'Me gusta cine' yanlıştır."},
+    {id:51,cat:"Anlama",question:"Kübalı kadın kaç yaşındadır?",
+     options:["41","32","35","45"],correct:0,
+     explanation:"<strong>Tengo 41 años</strong> → Kübalı kadın 41 yaşındadır."},
+
+    {id:52,cat:"Anlama",question:"Kübalı kadının mesleği nedir?",
+     options:["Periodista (gazeteci)","Cantante (şarkıcı)","Profesora (öğretmen)","Músico (müzisyen)"],correct:0,
+     explanation:"<strong>Periodista</strong> = gazeteci. 'Soy periodista' = Ben gazeteciyim."},
+
+    {id:53,cat:"Anlama",question:"Kübalı kadının en büyük tutkusu (gran pasión) nedir?",
+     options:["La cocina","La fotografía","Los idiomas","El periodismo"],correct:1,
+     explanation:"<strong>La fotografía</strong> = fotoğrafçılık. 'Mi gran pasión es la fotografía' = En büyük tutkum fotoğrafçılık."},
+
+    {id:54,cat:"Anlama",question:"Meksikalı kadın hangi dilleri öğrenmek istiyor?",
+     options:["İngilizce ve Fransızca","İngilizce ve Almanca","İspanyolca ve Rusça","Portekizce ve Çince"],correct:3,
+     explanation:"<strong>Portugués y chino</strong> = Portekizce ve Çince. 'Estudio portugués y chino' = Portekizce ve Çince çalışıyorum."},
+
+    {id:55,cat:"Anlama",question:"Meksikalı kadın kaç yaşındadır?",
+     options:["32","35","41","28"],correct:0,
+     explanation:"<strong>Tengo 32 años</strong> → Meksikalı kadın 32 yaşındadır."},
+
+    {id:56,cat:"Anlama",question:"Meksikalı kadın ne yapmayı sever?",
+     options:["Yemek yapmak ve fotoğraf çekmek","Moda dergileri okumak ve müzik dinlemek","Okumak, yazmak, seyahat ve sporlar","Sadece gece dışarı çıkmak"],correct:2,
+     explanation:"Meksikalı kadın <strong>okumayı, yazmayı, seyahat etmeyi</strong> sever. Denizi ve tüm sporları da çok sever."},
+
+    {id:57,cat:"Anlama",question:"Bilbaolu kişi kaç yaşındadır?",
+     options:["32","35","41","28"],correct:1,
+     explanation:"<strong>Tengo 35 años</strong> → Bilbaolu kişi 35 yaşındadır."},
+
+    {id:58,cat:"Anlama",question:"Bilbaolu kişinin favori müzik grubu hangisidir?",
+     options:["U2","Maná","Calle 13","Coldplay"],correct:2,
+     explanation:"<strong>Calle 13</strong> → 'Mi grupo favorito es Calle 13' = Favori grubum Calle 13."},
+
+    {id:59,cat:"Anlama",question:"Bilbaolu kişi hangi dilleri öğreniyor?",
+     options:["İngilizce ve Almanca","Portekizce ve Çince","İngilizce ve Fransızca","Rusça ve Almanca"],correct:0,
+     explanation:"<strong>Inglés y alemán</strong> = İngilizce ve Almanca."},
+
+    {id:60,cat:"Anlama",question:"Her üç kişinin ortak özelliği nedir?",
+     options:["Hepsi gazeteci","Hepsi 35 yaşında","Hepsinin ana dili İspanyolca","Hepsi Portekizce öğreniyor"],correct:2,
+     explanation:"Her üçünün de <strong>ana dili İspanyolca</strong>dır (Lengua materna: español). Meslekleri, yaşları ve öğrendikleri diller farklıdır."},
+
+];
+
+let answered=0,correctCount=0,wrongCount=0,timerSeconds=60*60,timerInterval=null,answeredSet=new Set(),categoryStats={};
+
+function init(){
+    const c=document.getElementById('questionsContainer');
+    c.innerHTML='';
+    questions.forEach((q,idx)=>{
+        if(!categoryStats[q.cat])categoryStats[q.cat]={total:0,correct:0};
+        categoryStats[q.cat].total++;
+
+        // Insert reading section before question 51 (index 50)
+        if(idx === 50){
+            c.innerHTML+=`
+            <div class="section-divider">
+                <div class="section-divider-title">📖 Okuduğunu Anlama</div>
+                <div class="section-divider-line"></div>
+            </div>
+            <div class="reading-box">
+                <h3>Aşağıdaki üç profili dikkatlice okuyun ve soruları cevaplayın:</h3>
+                <div class="profile-card p1">
+                    <div class="profile-name">Profil 1</div>
+                    <div class="profile-meta">Lengua materna: español · Quiero practicar: inglés, francés y ruso</div>
+                    <div class="profile-text">¡Hola! Soy cubana. Tengo 41 años, soy periodista y me encanta aprender idiomas. Estudio inglés, francés y ruso. También me gusta cocinar, viajar y estar con mis amigos y amigas, pero mi gran pasión es la fotografía. ¡Un abrazo!</div>
+                </div>
+                <div class="profile-card p2">
+                    <div class="profile-name">Profil 2</div>
+                    <div class="profile-meta">Lengua materna: español · Quiero practicar: portugués y chino</div>
+                    <div class="profile-text">Hola, amigos y amigas. Soy mexicana y tengo 32 años. Estudio portugués y chino. Me gusta mucho leer, escribir y viajar, y me encantan el mar y todos los deportes. También me gusta salir de noche. Espero sus mensajes.</div>
+                </div>
+                <div class="profile-card p3">
+                    <div class="profile-name">Profil 3</div>
+                    <div class="profile-meta">Lengua materna: español · Quiero practicar: inglés y alemán</div>
+                    <div class="profile-text">¡Hola desde Bilbao! Tengo 35 años. Estudio inglés y alemán. Me gusta leer revistas de moda, pasear, ir al cine y sobre todo escuchar música. Mi grupo favorito es Calle 13. ¿Quieres conocerme? ¡Hasta pronto!</div>
+                </div>
+            </div>`;
+        }
+
+        const L=['A','B','C','D'];
+        let optsHTML='';
+        q.options.forEach((o,i)=>{
+            optsHTML+=`<div class="option-btn" id="q${idx}_o${i}" onclick="sel(${idx},${i},${q.correct})">
+                <div class="option-letter">${L[i]}</div><div class="option-text">${o}</div></div>`;
+        });
+        c.innerHTML+=`<div class="question-card" id="qc_${idx}">
+            <div class="question-number">Soru ${q.id} / ${TOTAL}</div>
+            <div class="question-text">${q.question}</div>
+            <div class="options-group" id="og_${idx}">${optsHTML}</div>
+            <div class="explanation" id="ex_${idx}">${q.explanation}</div></div>`;
+    });
+    startTimer();
+}
+
+function sel(qi,si,ci){
+    if(answeredSet.has(qi))return;
+    answeredSet.add(qi);
+    const q=questions[qi],opts=document.querySelectorAll(`#og_${qi} .option-btn`),ex=document.getElementById(`ex_${qi}`);
+    opts.forEach(o=>o.classList.add('disabled'));
+    if(si===ci){opts[si].classList.add('correct');ex.classList.add('correct-exp');correctCount++;categoryStats[q.cat].correct++;}
+    else{opts[si].classList.add('wrong');opts[ci].classList.add('show-correct');ex.classList.add('wrong-exp');wrongCount++;}
+    answered++;
+    document.getElementById('progressText').textContent=`${answered} / ${TOTAL}`;
+    document.getElementById('progressFill').style.width=`${(answered/TOTAL)*100}%`;
+}
+
+function startTimer(){
+    timerInterval=setInterval(()=>{
+        timerSeconds--;
+        if(timerSeconds<=0){clearInterval(timerInterval);finishTest();return;}
+        const m=Math.floor(timerSeconds/60),s=timerSeconds%60,el=document.getElementById('timer');
+        el.textContent=`⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+        if(timerSeconds<=120)el.className='timer danger';
+        else if(timerSeconds<=300)el.className='timer warning';
+    },1000);
+}
+
+function finishTest(){
+    clearInterval(timerInterval);
+    document.getElementById('questionsContainer').style.display='none';
+    document.getElementById('finishBtnContainer').style.display='none';
+    document.getElementById('timerBar').style.display='none';
+    document.querySelector('.progress-container').style.display='none';
+    const empty=TOTAL-answered,pct=Math.round((correctCount/TOTAL)*100);
+    let sc;if(pct>=80)sc='#00c853';else if(pct>=60)sc='#ff9800';else sc='#f44336';
+    const circ=2*Math.PI*70,off=circ-(pct/100)*circ;
+    let catHTML='';
+    for(const[n,d]of Object.entries(categoryStats)){
+        const cp=d.total>0?Math.round((d.correct/d.total)*100):0;
+        let bc;if(cp>=80)bc='#00c853';else if(cp>=60)bc='#ff9800';else bc='#f44336';
+        catHTML+=`<div class="cat-row"><div class="cat-row-name">${n}</div>
+            <div class="cat-row-bar"><div class="cat-row-bar-fill" style="width:${cp}%;background:${bc}"></div></div>
+            <div class="cat-row-score" style="color:${bc}">${d.correct}/${d.total}</div></div>`;
+    }
+    let em,msg;
+    if(pct>=90){em='🏆';msg='¡Excelente! Muhteşem!';}
+    else if(pct>=80){em='🌟';msg='¡Muy bien! Çok iyi!';}
+    else if(pct>=60){em='💪';msg='¡Bien! Biraz daha pratik yap.';}
+    else if(pct>=40){em='📚';msg='Konuları tekrar gözden geçir.';}
+    else{em='🔄';msg='Notlarını tekrar çalışıp yeniden dene!';}
+    const rc=document.getElementById('resultsContainer');
+    rc.style.display='block';
+    rc.innerHTML=`<div class="results-card">
+        <div class="results-title">${em} Test Sonucu</div>
+        <div class="score-circle"><svg width="160" height="160">
+            <circle class="score-bg" cx="80" cy="80" r="70"/>
+            <circle class="score-fg" cx="80" cy="80" r="70" stroke="${sc}" stroke-dasharray="${circ}" stroke-dashoffset="${circ}" id="sArc"/>
+        </svg><div class="score-value" style="color:${sc}">%${pct}</div></div>
+        <p style="color:rgba(255,255,255,0.6);margin-bottom:20px;font-size:15px">${msg}</p>
+        <div class="stats-grid">
+            <div class="stat-item stat-correct"><div class="stat-number">${correctCount}</div><div class="stat-label">Doğru</div></div>
+            <div class="stat-item stat-wrong"><div class="stat-number">${wrongCount}</div><div class="stat-label">Yanlış</div></div>
+            <div class="stat-item stat-empty"><div class="stat-number">${empty}</div><div class="stat-label">Boş</div></div>
+        </div>
+        <div class="category-breakdown"><h3>Kategori Bazında Sonuçlar</h3>${catHTML}</div>
+        <button class="restart-btn" onclick="location.reload()">Testi Tekrarla</button></div>`;
+    setTimeout(()=>{document.getElementById('sArc').style.strokeDashoffset=off;},100);
+    rc.scrollIntoView({behavior:'smooth'});
+}
+init();
+</script>
+</body>
+</html>
